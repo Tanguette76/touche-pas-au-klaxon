@@ -53,4 +53,20 @@ VALUES
 
     ('Masson','Julie','0733445566','julie.masson@email.fr', '$2y$10$sCz8yV9yOVLLRHrHNinj9.pKoDM0k3djLbyLWB3YLDDIKJjBrlFTu', 'employe'),
 
-    ('Henry','Arthur','0666554433','arthur.henry@email.fr', '$2y$10$2lpVp/fH7XRMW4UNZP7XG.yR5eT3MKcPA3pgNpu62KDm0CEMjysGa', 'employe');
+    ('Henry','Arthur','0666554433','arthur.henry@email.fr', '$2y$10$2lpVp/fH7XRMW4UNZP7XG.yR5eT3MKcPA3pgNpu62KDm0CEMjysGa', 'employe'),
+
+    ('Admin', 'Administrateur', '0600000000', 'admin@example.com', '$2y$10$C1eozb2/LoELv3mR3HQiqOCCOMU6gHGzpijXIpJpRzR8/GhjeLTUe', 'admin');
+
+INSERT INTO trajet (date_heure_depart, date_heure_arrivee, nb_places_total, nb_places_disponibles, id_agence_arrivee, id_agence_depart, id_employe)
+VALUES
+    ('2026-12-15 08:00:00', '2026-12-15 13:00:00', 4, 3, 2, 1, 1),
+
+    ('2026-12-16 09:00:00', '2026-12-16 13:00:00', 4, 2, 3, 2, 2),
+
+    ('2026-12-17 10:00:00', '2026-12-17 12:00:00', 3, 3, 11, 6, 3),
+
+    ('2026-12-18 08:00:00', '2026-12-18 11:00:00', 4, 0, 1, 10, 4),
+    
+    ('2026-12-05 14:00:00', '2026-12-05 17:00:00', 3, 2, 4, 9, 5),
+
+    ('2026-12-14 07:00:00', '2026-12-14 12:00:00', 4, 1, 8, 5, 6);
