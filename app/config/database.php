@@ -7,4 +7,4 @@ $password = '';
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
-$PDO = new PDO($dsn, $username, $password);
+$pdo = new PDO($dsn, $username, $password);
