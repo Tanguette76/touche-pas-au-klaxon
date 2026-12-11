@@ -1,3 +1,6 @@
+-- Requêtes SQL de test et d'apprentissage utilisées
+-- pendant le développement de l'application.
+
 -- 1. Afficher tous les trajets
 SELECT * FROM trajet;
 

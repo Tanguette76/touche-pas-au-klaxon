@@ -1,3 +1,6 @@
+-- Script d'insertion des données initiales de l'application.
+
+-- Insertion des 12 agences de l'entreprise.
 INSERT INTO agence (ville)
 VALUES
     ('Paris'),
@@ -13,6 +16,7 @@ VALUES
     ('Rennes'),
     ('Reims');
 
+-- Insertion des employés avec leurs mots de passe hachés et leurs rôles.
 INSERT INTO employe (nom, prenom, telephone, email, mot_de_passe, role)
 VALUES 
     ('Martin','Alexandre','0612345678','alexandre.martin@email.fr','$2y$10$djcYDwgri8tY1DhlplpUEuQYvhUPDs51EuXtZbpYddfs/DIDkgZMO', 'employe'),
@@ -57,6 +61,7 @@ VALUES
 
     ('Admin', 'Administrateur', '0600000000', 'admin@example.com', '$2y$10$C1eozb2/LoELv3mR3HQiqOCCOMU6gHGzpijXIpJpRzR8/GhjeLTUe', 'admin');
 
+-- Insertion des trajets de test pour vérifier le fonctionnement de l'application.
 INSERT INTO trajet (date_heure_depart, date_heure_arrivee, nb_places_total, nb_places_disponibles, id_agence_arrivee, id_agence_depart, id_employe)
 VALUES
     ('2026-12-15 08:00:00', '2026-12-15 13:00:00', 4, 3, 2, 1, 1),

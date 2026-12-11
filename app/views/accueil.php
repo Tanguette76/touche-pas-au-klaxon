@@ -1,41 +1,73 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Découvrez notre toute nouvelle application déstinée aux employés qui va vous permettre de faire du covoiturage entre les agences de l'entreprise.">
+    <meta name="description"
+        content="Découvrez notre toute nouvelle application destinée aux employés qui va vous permettre de faire du covoiturage entre les agences de l'entreprise.">
     <title>Touche pas au klaxon</title>
 </head>
+
 <body>
     <h1>Trajets disponibles</h1>
 
-    <table>
+    <table> <!--Création du tableau pour les utilisateurs-->
 
         <thead>
-             <tr>
-             <th>Départ</th>
+            <tr>
+                <th>Départ</th>
                 <th>Date</th>
                 <th>Heure de départ</th>
                 <th>Destination</th>
                 <th>Date</th>
-                <th>Heure d'arrivé</th>
+                <th>Heure d'arrivée</th>
                 <th>Places</th>
             </tr>
         </thead>
 
         <tbody>
+             <?php // Parcours des trajets disponibles pour les afficher un par un  ?>
             <?php foreach ($trajets as $trajet_unique): ?>
-            <tr>
-                <td><?php echo htmlspecialchars($trajet_unique['ville_depart']); ?></td> 
-                <td><time datetime="2026-12-14">14/12/2026</time></td>
-                <td><time datetime="07:00">07:00</time></td>
-                <td><?php echo htmlspecialchars($trajet_unique['ville_arrivee']); ?></td>
-                <td><time datetime="2026-12-14">14/12/2026</time></td>
-                <td><time datetime="12:00">12:00</time></td>
-                <td><?php echo htmlspecialchars($trajet_unique['nb_places_disponibles']); ?></td>
-            </tr>
+
+                <?php // Création des objets DateTime pour formater les dates et les heures ?>
+
+                <?php $date_depart = new DateTime($trajet_unique['date_heure_depart']); ?>
+                <?php $date_arrivee = new DateTime($trajet_unique['date_heure_arrivee']); ?>
+
+                <tr>
+                    <td><?php echo htmlspecialchars($trajet_unique['ville_depart']); ?></td>
+                    <td>
+                        <time datetime="<?php echo $date_depart->format('Y-m-d'); ?>">
+                            <?php echo $date_depart->format('d/m/Y'); ?>
+                        </time>
+                    </td>
+
+                    <td>
+                        <time datetime="<?php echo $date_depart->format('H:i'); ?>">
+                            <?php echo $date_depart->format('H:i'); ?>
+                        </time>
+                    </td>
+
+                    <td><?php echo htmlspecialchars($trajet_unique['ville_arrivee']); ?></td>
+
+                    <td>
+                        <time datetime="<?php echo $date_arrivee->format('Y-m-d'); ?>">
+                            <?php echo $date_arrivee->format('d/m/Y'); ?>
+                        </time>
+                    </td>
+
+                    <td>
+                        <time datetime="<?php echo $date_arrivee->format('H:i'); ?>">
+                            <?php echo $date_arrivee->format('H:i'); ?>
+                        </time>
+                    </td>
+
+                    <td><?php echo htmlspecialchars($trajet_unique['nb_places_disponibles']); ?></td>
+                </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
 </body>
+
 </html>
