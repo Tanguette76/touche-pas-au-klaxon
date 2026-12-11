@@ -70,3 +70,12 @@ ON trajet.id_agence_arrivee = agence_arrivee.id_agence
 WHERE nb_places_disponibles > 0
 AND date_heure_depart > NOW()
 ORDER BY date_heure_depart ASC; 
+
+-- 10. Recherche d'un employé par son adresse email.
+SELECT * FROM employe 
+WHERE email = 'alexandre.martin@email.fr';
+
+-- 11. Modification du mot de passe d'un employé.
+UPDATE employe
+SET mot_de_passe = '$2y$10$jyMVFB9L.Axc8SmSQeWG0.W9hY3Bei.fbujGgOd8h/K7QYQc.eyvi'
+Where id_employe = 1;

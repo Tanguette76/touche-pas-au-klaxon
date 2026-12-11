@@ -19,7 +19,7 @@ VALUES
 -- Insertion des employés avec leurs mots de passe hachés et leurs rôles.
 INSERT INTO employe (nom, prenom, telephone, email, mot_de_passe, role)
 VALUES 
-    ('Martin','Alexandre','0612345678','alexandre.martin@email.fr','$2y$10$djcYDwgri8tY1DhlplpUEuQYvhUPDs51EuXtZbpYddfs/DIDkgZMO', 'employe'),
+    ('Martin','Alexandre','0612345678','alexandre.martin@email.fr','$2y$10$jyMVFB9L.Axc8SmSQeWG0.W9hY3Bei.fbujGgOd8h/K7QYQc.eyvi', 'employe'),
 
     ('Dubois','Sophie','0698765432','sophie.dubois@email.fr','$2y$10$UhmQQ8WUFnfAXVWWuGtRpumCQ2urRxLsuI9LK/WQUERXL9pYJqTj.', 'employe' ),
 
