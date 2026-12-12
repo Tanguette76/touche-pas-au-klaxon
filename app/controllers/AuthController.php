@@ -19,7 +19,17 @@ class AuthController
         echo'Echec de la connexion, l adresse mail ou le mot de passe est incorrct';
         return;
         }
-        
+        $verification = password_verify($motDePasseSaisi,$resultat['mot_de_passe']);
+        if ($verification === false)
+        {
+        echo 'Echec de la connexion, l adresse mail ou le mot de passe est incorrct';
+        return;
+        }
+        session_regenerate_id(true);
+        $_SESSION ['id_employe'] = $resultat['id_employe'];
+        $_SESSION ['role'] = $resultat['role'];
+        header('Location: index.php');
+        exit;
     }
     
 }
