@@ -46,3 +46,20 @@ CREATE TABLE trajet (
     CHECK (date_heure_arrivee > date_heure_depart),
     CHECK (id_agence_depart <> id_agence_arrivee)
 );
+
+-- Création de la table des réservations de covoiturage.
+CREATE TABLE reservation (
+    id_reservation INT PRIMARY KEY AUTO_INCREMENT,
+    id_trajet INT NOT NULL,
+    id_employe INT NOT NULL,
+    date_reservation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    -- Un employé ne peut réserver qu'une seule fois le même trajet.
+    UNIQUE KEY reservation_unique (id_trajet, id_employe),
+
+    -- Relations entre les réservations, les trajets et les employés.
+    FOREIGN KEY (id_trajet) REFERENCES trajet(id_trajet)
+        ON DELETE CASCADE,
+    FOREIGN KEY (id_employe) REFERENCES employe(id_employe)
+        ON DELETE CASCADE
+);
